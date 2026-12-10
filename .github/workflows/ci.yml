@@ -1,0 +1,56 @@
+name: CI — SQL Server Data-Fix Verification
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main]
+
+env:
+  # Ephemeral CI test container password (100% synthetic training database)
+  MSSQL_SA_PASSWORD: "RimuDatafix!2026"
+
+jobs:
+  verify-datafixes:
+    name: SQL Server 2022 Case Suite
+    runs-on: ubuntu-latest
+
+    services:
+      sqlserver:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_PID: "Developer"
+          MSSQL_SA_PASSWORD: ${{ env.MSSQL_SA_PASSWORD }}
+        ports:
+          - 1433:1433
+        options: >-
+          --health-cmd "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$MSSQL_SA_PASSWORD\" -C -Q \"SELECT 1\" || exit 1"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 18
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install sqlcmd (mssql-tools18)
+        run: |
+          if ! command -v sqlcmd >/dev/null 2>&1 && [[ ! -x /opt/mssql-tools18/bin/sqlcmd ]]; then
+            curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --dearmor -o /usr/share/keyrings/microsoft-prod.gpg
+            echo "deb [arch=amd64 signed-by=/usr/share/keyrings/microsoft-prod.gpg] https://packages.microsoft.com/ubuntu/$(lsb_release -rs)/prod $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/mssql-release.list
+            sudo apt-get update -qq
+            sudo ACCEPT_EULA=Y apt-get install -y -qq mssql-tools18 unixodbc-dev
+          fi
+
+      - name: Wait for SQL Server 2022
+        env:
+          DB_HOST: "127.0.0.1"
+          DB_PORT: "1433"
+        run: ./scripts/wait-for-sqlserver.sh
+
+      - name: Run all 4 data-fix case tests (precheck, fix, postcheck, guard, rollback)
+        env:
+          DB_HOST: "127.0.0.1"
+          DB_PORT: "1433"
+        run: ./scripts/run-tests.sh
