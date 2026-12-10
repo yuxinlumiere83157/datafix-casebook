@@ -37,8 +37,10 @@ jobs:
       - name: Install sqlcmd (mssql-tools18)
         run: |
           if ! command -v sqlcmd >/dev/null 2>&1 && [[ ! -x /opt/mssql-tools18/bin/sqlcmd ]]; then
-            curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --dearmor -o /usr/share/keyrings/microsoft-prod.gpg
-            echo "deb [arch=amd64 signed-by=/usr/share/keyrings/microsoft-prod.gpg] https://packages.microsoft.com/ubuntu/$(lsb_release -rs)/prod $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/mssql-release.list
+            if ! grep -rq "packages.microsoft.com/ubuntu" /etc/apt/sources.list.d/ 2>/dev/null; then
+              curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --batch --yes --dearmor -o /usr/share/keyrings/microsoft-prod.gpg
+              echo "deb [arch=amd64 signed-by=/usr/share/keyrings/microsoft-prod.gpg] https://packages.microsoft.com/ubuntu/$(lsb_release -rs)/prod $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/mssql-release.list
+            fi
             sudo apt-get update -qq
             sudo ACCEPT_EULA=Y apt-get install -y -qq mssql-tools18 unixodbc-dev
           fi
