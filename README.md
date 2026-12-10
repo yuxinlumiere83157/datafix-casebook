@@ -85,3 +85,7 @@ Every folder under `cases/` follows the same predictable L2/L3 runbook layout:
 ## Schema Scope
 
 [`db/01_schema.sql`](db/01_schema.sql) models a minimal NZ electricity retail billing database (`RimuEnergyBilling`) with 9 business tables (`Customers`, `Tariffs`, `Accounts`, `Icps`, `AccountIcpLinks`, `MeterReads`, `Invoices`, `InvoiceLines`, `Payments`) plus `DataFixAuditLog` to track every approved fix and rollback.
+
+---
+
+*Developed with AI-assisted tooling. All cases, scripts and tests were reviewed and verified by the author.*
