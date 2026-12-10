@@ -49,4 +49,4 @@ echo "[6/6] Verifying all 9 business tables match pre-fix snapshot..."
 "${EXEC}" -d RimuEnergyBilling -f "${REPO_ROOT}/tests/lib/assert_snapshot_restored.sql"
 
 echo ""
-echo "DONE: ${CASE_DIR_NAME} completed end-to-end (precheck -> fix -> postcheck -> rollback -> snapshot verified)."
+echo "DONE: ${CASE_DIR_NAME} verified (precheck -> fix -> postcheck -> rollback)."
