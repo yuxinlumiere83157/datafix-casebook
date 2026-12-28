@@ -1,6 +1,6 @@
 -- =============================================================================
 -- CASE-03 | 01_precheck.sql (READ-ONLY)
--- Change Request: CHG-2026-0413 | Related SwitchDesk NZ Ticket: SD-1094
+-- Change Request: CHG-2026-0413
 -- Purpose: Identify ACTIVE accounts failing billing due to retired tariff code
 --          and verify CLOSED historical accounts are excluded.
 -- =============================================================================

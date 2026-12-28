@@ -1,6 +1,6 @@
 -- =============================================================================
 -- CASE-03 | 04_rollback.sql (TRANSACTIONAL BACKOUT WITH ROW-COUNT GUARD)
--- Change Request: CHG-2026-0413 | Related SwitchDesk NZ Ticket: SD-1094
+-- Change Request: CHG-2026-0413
 -- Purpose: Restore accounts 10031-10035 to exact pre-fix tariff and error state.
 -- =============================================================================
 USE RimuEnergyBilling;
