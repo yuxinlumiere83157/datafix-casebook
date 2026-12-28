@@ -82,7 +82,7 @@ VALUES
     (502, '9990242542Z1A01', N'Auckland',   'ZDN1', 'ZMP1', 'AMI_HHR', 'ZRMU', 'ACTIVE'), -- Healthy control ICP
     (503, '9990567221Z1D76', N'Auckland',   'ZDN1', 'ZMP1', 'AMI_NHH', 'ZRMU', 'ACTIVE'), -- Case 02 (matches SD-1059)
     (504, '9990575140Z30F4', N'Canterbury', 'ZDN3', 'ZMP2', 'AMI_HHR', 'ZRMU', 'ACTIVE'), -- Healthy billing control
-    (505, '9990844386Z152A', N'Auckland',   'ZDN1', 'ZMP2', 'AMI_HHR', 'ZRMU', 'ACTIVE'), -- Case 03 primary ICP (matches SD-1094)
+    (505, '9990844386Z152A', N'Auckland',   'ZDN1', 'ZMP2', 'AMI_HHR', 'ZRMU', 'ACTIVE'), -- Case 03 primary ICP
     (506, '9990852305Z37B5', N'Canterbury', 'ZDN3', 'ZMP2', 'AMI_HHR', 'ZRMU', 'ACTIVE'), -- Case 03 batch
     (507, '9990860224Z1891', N'Auckland',   'ZDN1', 'ZMP1', 'AMI_HHR', 'ZRMU', 'ACTIVE'), -- Case 03 batch
     (508, '9990868143Z10C9', N'Auckland',   'ZDN1', 'ZMP1', 'AMI_HHR', 'ZRMU', 'ACTIVE'), -- Case 03 batch

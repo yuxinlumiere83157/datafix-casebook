@@ -6,7 +6,7 @@
 | :--- | :--- |
 | **Change ID** | `CHG-2026-0413` |
 | **Change Type** | Expedited Standard Data Fix |
-| **Linked Ticket** | SwitchDesk NZ `SD-1094` (P2 High, 8h SLA — 1 Medically Dependent Consumer in batch) |
+| **Priority** | P2 High, 8h SLA (1 Medically Dependent Consumer in batch) |
 | **Related KB** | `KB-105`, `KB-106` |
 | **Target Database** | `RimuEnergyBilling` (SQL Server 2022) |
 | **Requested By** | L2 Application Support |

@@ -1,6 +1,6 @@
 -- =============================================================================
 -- CASE-03 | 02_fix.sql (TRANSACTIONAL DATA FIX WITH ROW-COUNT GUARD)
--- Change Request: CHG-2026-0413 | Related SwitchDesk NZ Ticket: SD-1094
+-- Change Request: CHG-2026-0413
 -- Purpose: Re-point 5 ACTIVE BILLING_FAILED accounts from retired RES-STD-2025
 --          to active replacement RES-STD-2026 and reset BillingStatus to READY.
 -- =============================================================================

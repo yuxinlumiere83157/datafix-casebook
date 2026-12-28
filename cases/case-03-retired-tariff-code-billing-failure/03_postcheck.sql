@@ -1,6 +1,6 @@
 -- =============================================================================
 -- CASE-03 | 03_postcheck.sql (READ-ONLY)
--- Change Request: CHG-2026-0413 | Related SwitchDesk NZ Ticket: SD-1094
+-- Change Request: CHG-2026-0413
 -- Purpose: Confirm zero ACTIVE accounts remain on RETIRED tariffs and CLOSED
 --          historical accounts remain intact.
 -- =============================================================================

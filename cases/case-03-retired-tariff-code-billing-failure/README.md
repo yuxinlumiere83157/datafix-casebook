@@ -8,7 +8,7 @@
 | :--- | :--- |
 | **Case ID** | `CASE-03` |
 | **Change Request** | [`CHG-2026-0413`](change-request.md) |
-| **Related SwitchDesk NZ Ticket** | `SD-1094` (Primary ICP `9990844386Z152A`; tariff mapping & billing batch failure) |
+| **Primary ICP** | `9990844386Z152A` (tariff mapping & billing batch failure) |
 | **Priority / SLA** | P2 High (8-hour resolution SLA — 5 active accounts failing billing; 1 Medically Dependent Consumer in batch) |
 | **Related KB** | `KB-105` (Billing Failures), `KB-106` (Retail Tariff Plan Mapping) |
 | **Escalation Path** | L1 Service Desk -> L2 Application Support (batch remediation) -> L3 Pricing/Batch Engineering (migration job checkpointing) |
